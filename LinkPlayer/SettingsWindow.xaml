@@ -1,0 +1,115 @@
+<Window x:Class="LinkPlayer.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Icon="pack://application:,,,/Assets/Icons/windowicon.ico"
+        Title="Link Player | Configurações"
+        Height="550" Width="900"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <!-- Estilo padrão para botões -->
+        <Style TargetType="Button" x:Key="StandardButtonStyle">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Lista de Canais -->
+            <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,0,12,0">
+                <TextBlock Text="Canais" FontWeight="Bold" Margin="4,0,0,8"/>
+                <ListBox Name="ListChannels" Height="395" SelectionChanged="ListChannels_SelectionChanged"/>
+            </StackPanel>
+
+            <!-- Área de Configurações do Canal + Links -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Configuração de dias e horário do canal -->
+                <StackPanel Orientation="Vertical" Margin="4,0,0,12" Grid.Row="0">
+                    <TextBlock Text="Configuração de dias e horário do canal:" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Dias da semana:"/>
+                    <WrapPanel Margin="0,4,0,8" VerticalAlignment="Center">
+                        <CheckBox Name="ChkDom" Content="Dom" Margin="0,0,10,0"/>
+                        <CheckBox Name="ChkSeg" Content="Seg" Margin="0,0,10,0"/>
+                        <CheckBox Name="ChkTer" Content="Ter" Margin="0,0,10,0"/>
+                        <CheckBox Name="ChkQua" Content="Qua" Margin="0,0,10,0"/>
+                        <CheckBox Name="ChkQui" Content="Qui" Margin="0,0,10,0"/>
+                        <CheckBox Name="ChkSex" Content="Sex" Margin="0,0,10,0"/>
+                        <CheckBox Name="ChkSab" Content="Sáb" Margin="0,0,0,0"/>
+                    </WrapPanel>
+
+                    <TextBlock Text="Horário:" Margin="0,8,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <TextBlock Text="Início:" VerticalAlignment="Center" Width="60"/>
+                        <TextBox Name="TxtStartTime" Width="80" Margin="0,0,12,0"/>
+                        <TextBlock Text="Término:" VerticalAlignment="Center" Width="70"/>
+                        <TextBox Name="TxtEndTime" Width="80"/>
+                    </StackPanel>
+                    <TextBlock Text="Horário no formato de 24 horas. (Ex: 14:30:00)" FontSize="10" Foreground="Gray" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <!-- Lista de Links do Canal -->
+                <StackPanel Orientation="Vertical" Margin="4,0,0,12" Grid.Row="1">
+                    <TextBlock Text="Links do canal (Backup/Redundância)" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <ListView Name="ListLinks" Height="150" SelectionChanged="ListLinks_SelectionChanged">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Nome" Width="150" DisplayMemberBinding="{Binding Name}"/>
+                                <GridViewColumn Header="URL" Width="500" DisplayMemberBinding="{Binding Url}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </StackPanel>
+
+                <!-- Campos para Adicionar Link -->
+                <StackPanel Grid.Row="2" Orientation="Vertical" Margin="4,0,0,0">
+                    <TextBlock Text="Adicionar Links" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8" Width="645">
+                        <TextBlock Text="Nome:" Width="60" VerticalAlignment="Center"/>
+                        <TextBox x:Name="TxtName" Width="575"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12" Width="647">
+                        <TextBlock Text="URL:" Width="60" VerticalAlignment="Center"/>
+                        <TextBox x:Name="TxtUrl" Width="575"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="BtnAddOrUpdate" Click="BtnAddOrUpdate_Click" Content="Adicionar" Style="{StaticResource StandardButtonStyle}" Width="140" Margin="0,0,6,0"/>
+                        <Button x:Name="BtnCancelEdit" Click="BtnCancelEdit_Click" Content="Cancelar Edição" Style="{StaticResource StandardButtonStyle}" Width="140" Margin="0,0,6,0" Visibility="Collapsed"/>
+                        <Button x:Name="BtnRemove" Click="BtnRemove_Click" Content="Remover" Style="{StaticResource StandardButtonStyle}" Width="100" Visibility="Collapsed" Margin="0,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Botões finais -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" >
+            <CheckBox x:Name="ChkStartup" Content="Iniciar junto com o Windows." VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <Button x:Name="BtnSave" Click="BtnSave_Click" Content="Salvar" Style="{StaticResource StandardButtonStyle}"/>
+            <Button x:Name="BtnClearChannelConfig" Click="BtnClearChannelConfig_Click" Content="Limpar" Style="{StaticResource StandardButtonStyle}" Visibility="Collapsed"/>
+            <Button x:Name="BtnCancel" Click="BtnCancel_Click" Content="Cancelar" Style="{StaticResource StandardButtonStyle}"/>
+        </StackPanel>
+    </Grid>
+</Window>

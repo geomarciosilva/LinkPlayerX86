@@ -1,0 +1,29 @@
+{
+  "Channels": [
+    {
+      "ChannelId": 1,
+      "Links": [],
+      "Schedules": []
+    },
+    {
+      "ChannelId": 2,
+      "Links": [],
+      "Schedules": []
+    },
+    {
+      "ChannelId": 3,
+      "Links": [],
+      "Schedules": []
+    },
+    {
+      "ChannelId": 4,
+      "Links": [],
+      "Schedules": []
+    },
+    {
+      "ChannelId": 5,
+      "Links": [],
+      "Schedules": []
+    }
+  ]
+}
